@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 600" preserveAspectRatio="none" fill="none">
+  <defs>
+    <linearGradient id="red" gradientUnits="userSpaceOnUse" x1="0" x2="1080">
+      <stop stop-color="#df3729" stop-opacity="0"/>
+      <stop offset=".18" stop-color="#d62a1e"/>
+      <stop offset=".36" stop-color="#eb3024"/>
+      <stop offset=".6" stop-color="#d5372d" stop-opacity=".38"/>
+      <stop offset="1" stop-color="#fc443a" stop-opacity=".82"/>
+    </linearGradient>
+  </defs>
+  <g stroke="url(#red)" stroke-width="1.5" stroke-linejoin="round">
+    <path d="M0 589 L209 463 368 166 486 395 670 250 828 330 1090 72"/>
+    <path d="M0 593 L215 467 371 174 492 392 675 252 831 321 1090 77"/>
+    <path d="M0 597 L221 471 374 182 498 389 680 254 834 312 1090 82"/>
+    <path d="M0 601 L227 475 377 190 504 386 685 256 837 303 1090 87"/>
+    <path d="M0 605 L233 479 380 198 510 383 690 258 840 294 1090 92"/>
+    <path d="M0 609 L239 483 383 206 516 380 695 260 843 285 1090 97"/>
+    <path d="M0 613 L245 487 386 214 522 377 700 262 846 276 1090 102"/>
+    <path d="M0 617 L251 491 389 222 528 374 705 264 849 267 1090 107"/>
+    <path d="M0 621 L257 495 392 230 534 371 710 266 852 258 1090 112"/>
+    <path d="M0 625 L263 499 395 238 540 368 715 268 855 249 1090 117"/>
+    <path d="M0 629 L269 503 398 246 546 365 720 270 858 240 1090 122"/>
+    <path d="M0 633 L275 507 401 254 552 362 725 272 861 231 1090 127"/>
+    <path d="M0 637 L281 511 404 262 558 359 730 274 864 222 1090 132"/>
+    <path d="M0 641 L287 515 407 270 564 356 735 276 867 213 1090 137"/>
+    <path d="M0 645 L293 519 410 278 570 353 740 278 870 204 1090 142"/>
+    <path d="M0 649 L299 523 413 286 576 350 745 280 873 195 1090 147"/>
+  </g>
+  <g stroke="#d7786e" stroke-opacity=".33" stroke-width="1">
+    <path d="M471 484V56l147 80M512 0v414l117 65M916 0v349l164 88M1080 299 870 184V0"/>
+    <path d="M471 298 770 136 1010 266V64M471 169l133 72v190"/>
+    <path fill="#f34132" fill-opacity=".09" d="M916 209V87l94 51v128Z"/>
+  </g>
+</svg>

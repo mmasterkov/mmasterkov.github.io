@@ -36,17 +36,29 @@ h1{font-size:clamp(72px,8.4vw,129px);font-weight:700;line-height:.96;letter-spac
   position: absolute;
   inset: 0 0 0 49%;
   container-type: size;
+}
+.portrait-panel {
+  position: absolute;
+  inset: 0;
   background: var(--red);
   clip-path: polygon(var(--slant) 0, 100% 0, 100% 100%, 0 100%);
 }
-.hero-photo::before {
+.portrait-panel::before {
   content: "";
   position: absolute;
   inset: 0;
   background: #101012;
   clip-path: polygon(calc(var(--slant) + var(--edge)) 0, 100% 0, 100% 100%, var(--edge) 100%);
 }
+.hero-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 0 -47%;
+  background: url(assets/fold.svg) center / 100% 100% no-repeat;
+  pointer-events: none;
+}
 .hero-photo img {
+  z-index: 1;
   position: absolute;
   bottom: 0;
   left: 54%;
@@ -87,6 +99,27 @@ h2{font-size:clamp(39px,4.6vw,72px);line-height:1.07}
 .service-items details{border-top:1px solid #686568}
 .service-items details:last-child{border-bottom:1px solid #686568}
 summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:15px;font-size:22px;letter-spacing:-.035em;padding-block:21px}
+.service-items {
+  --icon-size: clamp(44px, 4vw, 64px);
+  --icon-gap: clamp(16px, 1.5vw, 26px);
+}
+.service-items summary {
+  display: grid;
+  grid-template-columns: var(--icon-size) 1fr auto;
+  gap: var(--icon-gap);
+}
+.service-icon {
+  width: 100%;
+  fill: none;
+  stroke: #ff594c;
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+}
+.service-icon .surface {fill: rgb(255 60 41 / 12%)}
+.service-items details p {
+  margin-inline: calc(var(--icon-size) + var(--icon-gap)) 24px;
+  padding-bottom: 28px;
+}
 summary::-webkit-details-marker{display:none}
 summary:after{content:'+';color:var(--bright);font-size:24px}
 details[open] summary:after{content:'−'}
@@ -118,6 +151,8 @@ body:has(dialog[open]){overflow:hidden}
 dt{font-weight:650;color:var(--red);margin:15px 0 4px}dd{line-height:1.42}.to-contact{margin-top:20px}
 .skip{position:absolute;left:8px;top:-200px;z-index:5;background:white;padding:10px}.skip:focus{top:8px}
 @media(prefers-reduced-motion:no-preference){
+ .hero-photo::after {animation:unfold .95s cubic-bezier(.22,.62,.3,1) both}
+ @keyframes unfold {from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
  .intro{animation:intro .4s ease-out both}
  .hero-photo img{animation:portrait-arrive .55s ease-out both}
  .case.is-entering{animation:card-arrive .36s ease-out}
@@ -180,3 +215,16 @@ dialog{width:min(1210px,96vw);max-width:96vw;max-height:94dvh;border:0;border-ra
 @media(max-width:650px){dialog{width:100%;max-width:100%;border-radius:0}.detail-header{padding-block:10px}.detail-header h2{font-size:25px}.slide-image{height:clamp(170px,59vw,320px)}.slide-label{display:block;font-size:13px}.slide-count{display:block;margin-bottom:4px}.thumbs button{width:62px;height:42px}.case-copy{grid-template-columns:1fr;gap:18px}.case-copy h3{margin-bottom:5px}.case-copy p,.case-copy li{font-size:15px}}
 
 .slide-kind{display:block;color:var(--ink);font-weight:600;font-size:12px;margin-bottom:1px}
+
+
+@media (min-width:651px) and (max-width:1280px) {
+  .hero-photo::after {left:clamp(-39%, 220px - 37vw, -19%)}
+}
+@media (min-width:651px) and (max-width:730px) {
+  h1 {font-size:9.6vw}
+}
+@media (max-width:650px) {
+  .hero-photo::after {left:0}
+  .service-items {--icon-size:40px;--icon-gap:12px}
+  .service-items details p {margin-inline:0}
+}
