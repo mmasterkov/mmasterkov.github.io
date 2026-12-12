@@ -41,6 +41,12 @@ slideImage.addEventListener('load', () => {
 
 function setCover(element, project) {
   const image = new Image();
+  const cover = project.cover;
+  if (cover?.position) {
+    image.style.objectFit = 'cover';
+    image.style.objectPosition = cover.position;
+  }
+  if (cover?.background) element.style.backgroundColor = cover.background;
   image.src = project.gallery[0].file;
   image.alt = '';
   image.decoding = 'async';
@@ -125,7 +131,14 @@ function appendProject(project) {
   }
   setCover(card.querySelector('.cover'), project);
   const open = card.querySelector('button');
-  open.setAttribute('aria-label', 'Открыть проект: ' + project.name);
+  const [first] = project.gallery;
+  if (first.concept) {
+    const label = document.createElement('span');
+    label.className = 'concept-label';
+    label.textContent = first.kind;
+    card.querySelector('.kind').append(label);
+  }
+  open.setAttribute('aria-label', 'Открыть проект: ' + project.name + (first.concept ? '. ' + first.kind : ''));
   open.addEventListener('click', () => showProject(project));
   const article = card.querySelector('.case');
   gallery.append(card);
