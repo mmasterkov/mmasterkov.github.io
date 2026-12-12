@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Михаил Мастерков — веб-разработка</title>
+  <link rel="icon" href="assets/monogram.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css"><script defer src="projects.js"></script><script defer src="page.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#about">К содержанию</a>
+<header class="wrap mast"><a class="brand" href="#top" aria-label="Михаил Мастерков, в начало"><img src="assets/monogram.svg" width="62" height="34" alt=""></a><nav aria-label="Основное меню"><a href="#work">Проекты</a><a href="#approach">Как я работаю</a><a class="contact-link" href="#contact">Связаться</a></nav></header>
+<main>
+<section id="about" class="hero"><div class="hero-photo"><img src="assets/portrait.jpg" alt="Михаил Мастерков"></div><div class="wrap"><div class="intro">
+<h1>Михаил<br>Мастерков</h1><p class="role">Веб-разработчик</p>
+<p class="intro-text">Делаю сайты под ключ, личные кабинеты и внутренние сервисы. Подключаю 1С, CRM и платёжные системы.</p>
+<a class="text-link" href="#work">Смотреть проекты <span aria-hidden="true">↓</span></a>
+</div></div></section>
+<section class="wrap tech" aria-labelledby="tech-title"><h2 id="tech-title">Мой стек</h2><ul class="badges"></ul></section>
+<section class="services" aria-labelledby="services-title"><div class="wrap service-grid"><h2 id="services-title">Какие задачи<br> выполняю</h2><div class="service-items">
+<details open><summary>Сайты и каталоги</summary><p>Настрою каталог, поиск и форму заявки. Покупатель сможет найти товар и отправить запрос, а менеджер — обновить ассортимент.</p></details>
+<details><summary>Кабинеты и внутренние сервисы</summary><p>Разрабатываю кабинеты для менеджеров и партнёров. В одном можно подобрать товары и собрать коммерческое предложение, в другом — проверить срок поставки или оставить рекламацию.</p></details>
+<details><summary>Интеграции и автоматизация</summary><p>Подключаю сайт к 1С, CRM и платёжным системам. Проверяю, дошёл ли заказ до учёта и что увидит менеджер, если обмен прервётся.</p></details></div></div></section>
+<section id="work" class="wrap work"><header class="section-head"><h2>Проекты</h2></header><div class="catalog-controls"><label for="project-field">Направление</label><select id="project-field"><option value="">Все направления</option></select><span class="catalog-status" aria-live="polite"></span></div><div class="case-grid" id="case-grid"></div><button type="button" class="more" aria-controls="case-grid">Ещё проекты ↓</button></section>
+<section class="wrap approach" id="approach"><header class="section-head"><h2>Как я работаю</h2></header><ol class="steps">
+<li><h3>Разбираю задачу</h3><p>Прошу показать, как вы работаете сейчас. На вашем примере разбираемся, где приходится ждать или делать что-то вручную. Вместе решаем, что должно измениться.</p></li>
+<li><h3>Показываю рабочую версию</h3><p>Берём ваш заказ или заявку и проводим через рабочую версию. Здесь удобно уточнить, какие поля нужны сотруднику и что сайт передаёт в другие системы.</p></li>
+<li><h3>Проверяю перед запуском</h3><p>Проверяю обе стороны обмена. Например, оформляю заказ на сайте и сверяю, что попало в 1С.</p></li></ol></section>
+<section class="contact" id="contact"><div class="wrap contact-inner"><div><h2>Напишите<br> мне</h2></div><form>
+<label>Ваше имя<input autocomplete="name" name="name"></label>
+<label>Почта или Telegram<input required name="contact"></label>
+<label>Что нужно сделать?<textarea rows="2" name="project" placeholder="Можно приложить ссылку на сайт"></textarea></label>
+<button type="submit" class="submit">Отправить <span aria-hidden="true">↗</span></button><output aria-live="polite"></output>
+</form></div></section></main>
+<footer><div class="wrap foot"><div><a class="brand" href="#top" aria-label="Михаил Мастерков, в начало"><img src="assets/monogram-dark.svg" width="62" height="34" alt=""></a><p>Михаил Мастерков · Веб-разработка</p></div><nav aria-label="Ссылки в подвале"><a href="#work">Проекты</a><a href="#contact">Связаться</a><a href="#top">Наверх ↑</a></nav></div></footer>
+<template id="case-template"><article class="case"><button type="button" class="case-open" aria-haspopup="dialog">
+<span class="cover" aria-hidden="true"></span><span class="case-body"><span class="kind"></span><span class="case-name"></span><span class="task"></span><span class="case-bottom"><span class="tools"></span><span class="read">Открыть проект</span></span></span></button></article></template>
+<dialog id="case-dialog" aria-labelledby="detail-title">
+  <div class="detail-body">
+    <header class="detail-header"><div><span class="kind"></span><h2 id="detail-title"></h2></div><button type="button" class="close" autofocus aria-label="Закрыть проект">×</button></header>
+    <div class="detail-scroll">
+      <section class="project-gallery" aria-label="Галерея проекта">
+        <figure><a class="slide-link" target="_blank" rel="noopener" aria-label="Открыть изображение в полном размере"><img class="slide-image" alt=""></a>
+          <figcaption><div class="slide-label" aria-live="polite"><span class="slide-count"></span><span><span class="slide-kind"></span><span class="slide-caption"></span></span></div>
+          <div class="slide-buttons"><button type="button" data-step="-1" aria-label="Предыдущий кадр">←</button><button type="button" data-step="1" aria-label="Следующий кадр">→</button></div></figcaption>
+        </figure>
+        <div class="thumbs" role="group" aria-label="Выбрать кадр"></div>
+      </section>
+      <div class="case-copy"><section><h3>О проекте</h3><p class="about-project"></p></section><section><h3>Задачи</h3><ul class="project-tasks"></ul></section></div>
+      <button type="button" class="to-contact">Написать о похожей задаче</button>
+    </div>
+  </div>
+</dialog>
+</body></html>

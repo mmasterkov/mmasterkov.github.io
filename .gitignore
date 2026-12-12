@@ -1,0 +1,5 @@
+.DS_Store
+/references/
+/design/*
+!/design/expanded/
+/design/expanded/*.png
