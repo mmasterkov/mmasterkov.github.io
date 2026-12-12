@@ -24,6 +24,15 @@ nav a:hover,.text-link:hover{color:var(--red);text-decoration:underline;text-und
 .contact-link{border-bottom:1px solid var(--red);padding:4px 0}
 .hero{position:relative;isolation:isolate;overflow:hidden;border-bottom:1px solid var(--line)}
 .hero>.wrap{position:relative;pointer-events:none}
+.hero>.wrap::before {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  right: 52%;
+  width: clamp(14%, 42vw - 155px, 26%);
+  height: clamp(94px, 80vw - 825px, 44%);
+  background: url(assets/fold.svg) center / 100% 100% no-repeat;
+}
 .intro a{pointer-events:auto}
 .intro{width:53%;padding:clamp(70px,6.4vw,108px) 0 clamp(60px,5.5vw,96px)}
 h1{font-size:clamp(72px,8.4vw,129px);font-weight:700;line-height:.96;letter-spacing:-.061em}
@@ -49,13 +58,6 @@ h1{font-size:clamp(72px,8.4vw,129px);font-weight:700;line-height:.96;letter-spac
   inset: 0;
   background: #101012;
   clip-path: polygon(calc(var(--slant) + var(--edge)) 0, 100% 0, 100% 100%, var(--edge) 100%);
-}
-.hero-photo::after {
-  content: "";
-  position: absolute;
-  inset: 0 0 0 -47%;
-  background: url(assets/fold.svg) center / 100% 100% no-repeat;
-  pointer-events: none;
 }
 .hero-photo img {
   z-index: 1;
@@ -151,7 +153,7 @@ body:has(dialog[open]){overflow:hidden}
 dt{font-weight:650;color:var(--red);margin:15px 0 4px}dd{line-height:1.42}.to-contact{margin-top:20px}
 .skip{position:absolute;left:8px;top:-200px;z-index:5;background:white;padding:10px}.skip:focus{top:8px}
 @media(prefers-reduced-motion:no-preference){
- .hero-photo::after {animation:unfold .95s cubic-bezier(.22,.62,.3,1) both}
+ .hero>.wrap::before {animation:unfold .95s cubic-bezier(.22,.62,.3,1) both}
  @keyframes unfold {from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
  .intro{animation:intro .4s ease-out both}
  .hero-photo img{animation:portrait-arrive .55s ease-out both}
@@ -217,14 +219,11 @@ dialog{width:min(1210px,96vw);max-width:96vw;max-height:94dvh;border:0;border-ra
 .slide-kind{display:block;color:var(--ink);font-weight:600;font-size:12px;margin-bottom:1px}
 
 
-@media (min-width:651px) and (max-width:1280px) {
-  .hero-photo::after {left:clamp(-39%, 220px - 37vw, -19%)}
-}
 @media (min-width:651px) and (max-width:730px) {
   h1 {font-size:9.6vw}
 }
 @media (max-width:650px) {
-  .hero-photo::after {left:0}
+  .hero>.wrap::before {right:var(--page-gutter);width:min(32vw,180px);height:60px}
   .service-items {--icon-size:40px;--icon-gap:12px}
   .service-items details p {margin-inline:0}
 }
