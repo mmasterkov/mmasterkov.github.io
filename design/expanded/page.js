@@ -76,7 +76,8 @@ function showProject(project) {
   dialog.querySelector('h2').textContent = project.name;
   dialog.querySelector('.about-project').textContent = project.about;
   const list = dialog.querySelector('.project-tasks');
-  list.replaceChildren(...project.tasks.map(task => {
+  const tasks = project.tasks.length ? project.tasks : [project.summary];
+  list.replaceChildren(...tasks.map(task => {
     const item = document.createElement('li');
     item.textContent = task;
     return item;
@@ -126,7 +127,7 @@ slideLink.addEventListener('touchend', event => {
 slideLink.addEventListener('touchcancel', () => { touchStart = null; });
 function appendProject(project) {
   const card = template.content.cloneNode(true);
-  for (const [selector, text] of [['.kind', project.category], ['.case-name', project.name], ['.task', project.summary || project.tasks[0]], ['.tools', project.tools]]) {
+  for (const [selector, text] of [['.kind', project.category], ['.case-name', project.name], ['.task', project.summary], ['.tools', project.tools]]) {
     card.querySelector(selector).textContent = text;
   }
   setCover(card.querySelector('.cover'), project);
@@ -167,7 +168,7 @@ function updateSelection() {
   cardObserver?.disconnect();
   gallery.replaceChildren();
   shown = 0;
-  showNext(4);
+  showNext(8);
 }
 field.addEventListener('change', updateSelection);
 more.addEventListener('click', () => showNext(8, true));
